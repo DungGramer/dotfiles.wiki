@@ -84,7 +84,7 @@ eval "$(starship init zsh)"
 ## Install Themes
 Using iterm2  
 Download theme [catppuccin](https://github.com/catppuccin/iterm/tree/main/colors): [Download](https://raw.githubusercontent.com/catppuccin/iterm/main/colors/catppuccin-frappe.itermcolors)  
-Font Monaspace Mono: [Download](https://github.com/githubnext/monaspace/releases/download/v1.301/monaspace-nerdfonts-v1.301.zip)
+Font [Monaspace Mono](https://github.com/githubnext/monaspace): [Download](https://github.com/githubnext/monaspace/releases/download/v1.301/monaspace-nerdfonts-v1.301.zip)
 
 Goto Settings -> Profiles -> Window -> Style: No Title Bar
 
