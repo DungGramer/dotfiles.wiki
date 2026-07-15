@@ -29,6 +29,35 @@ mkdir ($nu.data-dir | path join "vendor/autoload")
 starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
 ```
 
+### Turn off the right prompt
+
+Unless `starship.toml` defines a `right_format`, `starship prompt --right` returns an empty
+string. The generated `starship.nu` still spawns `starship.exe` once per prompt to ask for it
+(plus a `job list` call, since starship 1.26), and that closure is the one that prints:
+
+```
+Error: nu::shell::error
+
+  x Operation interrupted
+    ,-[.../vendor/autoload/starship.nu:29:27]
+```
+
+It shows up when Ctrl+C arrives while the prompt is still rendering: the interrupt kills the
+closure, nushell reports it, then falls back to its built-in date/time right prompt (that stray
+timestamp on the right is the fallback, not starship).
+
+Do not fix this by editing `vendor/autoload/starship.nu`, because the `starship init nu | save -f`
+line above rewrites that file on every startup. Nushell loads **user autoload after vendor
+autoload**, so put the override there instead:
+
+`# ${UserConfigDir}/nushell/autoload/10-starship-prompt-overrides.nu`
+```shell
+$env.PROMPT_COMMAND_RIGHT = ""
+```
+
+Assign a plain `""`. If the variable is unset instead, nushell falls back to that same default
+date/time right prompt.
+
 ## Zoxide (smart cd)
 ```
 winget install ajeetdsouza.zoxide
